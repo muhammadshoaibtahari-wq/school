@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenfield Academy — Excellence in Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; color: #1a1a1a; background: #fff; }
+
+  /* NAV */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; background: #fff; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 38px; height: 38px; background: #185FA5; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; font-weight: 700; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 14px; color: #555; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: #185FA5; }
+  .btn-nav { background: #185FA5; color: #fff; border: none; padding: 9px 20px; border-radius: 7px; font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; }
+  .btn-nav:hover { background: #0C447C; }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+  .hero-left { padding: 60px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .badge { display: inline-block; background: #E6F1FB; color: #0C447C; font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; width: fit-content; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; line-height: 1.2; margin-bottom: 14px; }
+  .hero-title span { color: #185FA5; }
+  .hero-sub { font-size: 15px; color: #666; line-height: 1.75; margin-bottom: 28px; max-width: 420px; }
+  .hero-btns { display: flex; gap: 12px; }
+  .btn-primary { background: #185FA5; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; }
+  .btn-primary:hover { background: #0C447C; }
+  .btn-outline { background: transparent; color: #1a1a1a; border: 1px solid #ccc; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif; cursor: pointer; }
+  .btn-outline:hover { border-color: #185FA5; color: #185FA5; }
+  .hero-right { background: linear-gradient(135deg, #E6F1FB 0%, #B5D4F4 100%); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 40px; }
+  .hero-circle { width: 140px; height: 140px; background: rgba(24,95,165,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .hero-circle-inner { width: 100px; height: 100px; background: rgba(24,95,165,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .hero-emblem { font-size: 48px; }
+  .hero-school-name { font-family: 'Playfair Display', serif; font-size: 22px; color: #185FA5; font-weight: 600; }
+  .hero-est { font-size: 13px; color: #378ADD; }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+  .stat { padding: 24px; text-align: center; border-right: 1px solid #e5e5e5; }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 600; color: #185FA5; }
+  .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+  /* PROGRAMS */
+  .section { padding: 52px 40px; }
+  .section-head { margin-bottom: 30px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 500; margin-bottom: 8px; }
+  .section-sub { font-size: 14px; color: #777; }
+  .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  .card { border: 1px solid #e5e5e5; border-radius: 14px; padding: 22px; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 4px 20px rgba(24,95,165,0.1); border-color: #B5D4F4; }
+  .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 22px; }
+  .card-title { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+  .card-desc { font-size: 13px; color: #777; line-height: 1.65; }
+
+  /* NOTICES */
+  .notices-section { padding: 0 40px 52px; }
+  .notices { display: flex; flex-direction: column; gap: 12px; }
+  .notice-item { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 12px; transition: border-color 0.2s; }
+  .notice-item:hover { border-color: #B5D4F4; }
+  .notice-date { min-width: 50px; text-align: center; background: #E6F1FB; border-radius: 8px; padding: 8px 6px; }
+  .notice-day { font-size: 20px; font-weight: 600; color: #185FA5; line-height: 1; }
+  .notice-month { font-size: 10px; color: #378ADD; text-transform: uppercase; font-weight: 500; }
+  .notice-text { flex: 1; }
+  .notice-title { font-size: 14px; font-weight: 500; }
+  .notice-meta { font-size: 12px; color: #999; margin-top: 3px; }
+  .notice-tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+
+  /* CONTACT */
+  .contact-section { background: #185FA5; padding: 52px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .contact-left h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; margin-bottom: 12px; }
+  .contact-left p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+  .contact-right { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item { display: flex; align-items: center; gap: 12px; color: #fff; }
+  .contact-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .contact-info { font-size: 14px; }
+  .contact-info small { font-size: 11px; opacity: 0.65; display: block; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid #e5e5e5; padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-left { font-size: 13px; color: #888; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 13px; color: #888; text-decoration: none; }
+  .footer-links a:hover { color: #185FA5; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 200px; }
+    .hero-left { padding: 36px 20px; }
+    .hero-title { font-size: 28px; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .cards { grid-template-columns: 1fr; }
+    .section, .notices-section { padding: 36px 20px; }
+    .contact-section { grid-template-columns: 1fr; padding: 36px 20px; }
+    footer { flex-direction: column; gap: 10px; text-align: center; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">G</div>
+    <span class="logo-text">Greenfield Academy</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#programs">Academics</a></li>
+    <li><a href="#notices">Notices</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="btn-nav">Apply Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <span class="badge">⭐ Admissions Open 2025–26</span>
+    <h1 class="hero-title">Shaping Minds,<br><span>Building Futures</span></h1>
+    <p class="hero-sub">A place where every student discovers their potential through quality education, strong values, and modern innovation.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Explore Programs</button>
+      <button class="btn-outline">Virtual Tour</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-circle">
+      <div class="hero-circle-inner">
+        <span class="hero-emblem">🎓</span>
+      </div>
+    </div>
+    <div class="hero-school-name">Greenfield Academy</div>
+    <div class="hero-est">Est. 1998 · Excellence in Education</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">1,200+</div><div class="stat-label">Students Enrolled</div></div>
+  <div class="stat"><div class="stat-num">85</div><div class="stat-label">Qualified Teachers</div></div>
+  <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Years of Excellence</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Pass Rate</div></div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="section" id="programs">
+  <div class="section-head">
+    <div class="section-title">Our Programs</div>
+    <div class="section-sub">From early learning to advanced studies — we nurture every stage of growth.</div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:#E6F1FB;">📚</div>
+      <div class="card-title">Primary School</div>
+      <div class="card-desc">Grades 1–5 · Foundational skills in literacy, numeracy, science, and arts in a nurturing environment.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#EAF3DE;">🔬</div>
+      <div class="card-title">Middle School</div>
+      <div class="card-desc">Grades 6–8 · Critical thinking, project-based learning, and co-curricular development.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#FAEEDA;">🏆</div>
+      <div class="card-title">High School</div>
+      <div class="card-desc">Grades 9–12 · Board exam preparation with science, commerce, and arts streams available.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#FBEAF0;">🎨</div>
+      <div class="card-title">Arts & Culture</div>
+      <div class="card-desc">Music, painting, drama, and cultural programs that bring out creativity in every student.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#E1F5EE;">⚽</div>
+      <div class="card-title">Sports</div>
+      <div class="card-desc">Football, cricket, basketball, and athletics — building teamwork, discipline, and physical fitness.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#EEEDFE;">💻</div>
+      <div class="card-title">Computer Lab</div>
+      <div class="card-desc">Modern computer labs with internet access for coding, digital literacy, and research skills.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICES -->
+<section class="notices-section" id="notices">
+  <div class="section-head">
+    <div class="section-title">Latest Notices</div>
+    <div class="section-sub">Stay updated with school announcements and upcoming events.</div>
+  </div>
+  <div class="notices">
+    <div class="notice-item">
+      <div class="notice-date"><div class="notice-day">10</div><div class="notice-month">Jun</div></div>
+      <div class="notice-text">
+        <div class="notice-title">Annual Sports Day — All students must report by 7:30 AM in sports uniform</div>
+        <div class="notice-meta">Posted by Administration · 2 days ago</div>
+      </div>
+      <span class="notice-tag" style="background:#EAF3DE;color:#3B6D11;">Event</span>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="notice-day">15</div><div class="notice-month">Jun</div></div>
+      <div class="notice-text">
+        <div class="notice-title">Mid-Term Exams Schedule released for Grades 6 to 12</div>
+        <div class="notice-meta">Posted by Academics Office · 3 days ago</div>
+      </div>
+      <span class="notice-tag" style="background:#FAEEDA;color:#854F0B;">Exam</span>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="notice-day">20</div><div class="notice-month">Jun</div></div>
+      <div class="notice-text">
+        <div class="notice-title">Last date for admission form submission — Session 2025–26</div>
+        <div class="notice-meta">Posted by Admissions Office · 5 days ago</div>
+      </div>
+      <span class="notice-tag" style="background:#E6F1FB;color:#0C447C;">Admission</span>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="notice-day">25</div><div class="notice-month">Jun</div></div>
+      <div class="notice-text">
+        <div class="notice-title">Parent-Teacher Meeting for Classes 9 & 10 — Saturday 9 AM to 12 PM</div>
+        <div class="notice-meta">Posted by Principal Office · 1 week ago</div>
+      </div>
+      <span class="notice-tag" style="background:#FBEAF0;color:#72243E;">Meeting</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <h2>Get In Touch With Us</h2>
+    <p>We'd love to hear from you. Whether you have questions about admissions, programs, or anything else — our team is here to help.</p>
+  </div>
+  <div class="contact-right">
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div class="contact-info">
+        <small>Address</small>
+        123 Academy Road, Greenfield City
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div class="contact-info">
+        <small>Phone</small>
+        +92 300 1234567
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info">
+        <small>Email</small>
+        info@greenfieldacademy.edu
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🕗</div>
+      <div class="contact-info">
+        <small>Office Hours</small>
+        Mon – Sat: 8:00 AM – 3:00 PM
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Greenfield Academy · All rights reserved</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
